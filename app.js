@@ -67,7 +67,9 @@ const planDays=()=>PLANS[S().days]?+S().days:4;
 /* Un entreno abierto de la versión anterior sin nada apuntado se ignora */
 const draft=()=>{const d=C.m.draft;return d&&(d.v||d.edit||d.items.some(i=>i.rows.some(r=>r.d||r.r)))?d:null};
 const sessions=()=>Object.values(C.s).sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:(b.ts||0)-(a.ts||0));
-const kgs=()=>{const d=S().db;if(!d)return null;if(d.type==='fija')return[d.w];const o=[];for(let w=d.min;w<=d.max+1e-6&&o.length<200;w+=d.step)o.push(Math.round(w*100)/100);return o};
+/* Pesos que marca la rueda de tus mancuernas (de 2,5 a 24 kg): no suben de forma regular, por eso es una lista */
+const MANC=[2.5,3.5,4.5,5.5,6.5,8,9,10,11.5,13.5,16,18,20.5,22.5,24];
+const kgs=()=>{const d=S().db;return d?.type==='fija'?[d.w]:d?.type==='lista'&&Array.isArray(d.ws)&&d.ws.length?d.ws:MANC};
 const lastOf=(ex,skip)=>{for(const s of sessions())if(s.id!==skip){const i=s.items.find(i=>i.ex===ex);if(i)return{s,rows:i.rows}}return null};
 const UNIT={w:'kg',bw:'reps',rep:'reps',sec:'s',car:'min'};
 const e1=r=>r.w?r.w*(1+r.r/30):0;
@@ -94,6 +96,8 @@ function suggest(i,skip){
   if(t==='sec'){const m=Math.min(...rows.map(r=>r.t||0));return m>=i.hi?{r:m+5,x:`Dominado: aguanta ${f(m+5)} s.`}:{r:Math.min(i.hi,m+5),x:`Busca ${f(Math.min(i.hi,m+5))} s en cada serie.`}}
   const rs=rows.map(r=>r.r||0),mn=Math.min(...rs),all=rows.length>=i.sets&&mn>=i.hi,w=Math.max(0,...rows.map(r=>r.w||0));
   if(t==='w'){const k=kgs(),up=k?k.find(x=>x>w+.01):null,dn=k?k.filter(x=>x<w-.01).at(-1):null;
+    /* Si el siguiente peso es más de un 14 % mayor, primero 2 repeticiones extra */
+    if(all&&up/w>1.14&&mn<i.hi+2)return{w,r:mn+1,x:`Casi listo para ${f(up,2)} kg. Es un salto grande: llega antes a ${i.hi+2} repeticiones con ${f(w,2)} kg.`};
     if(all)return up?{w:up,r:i.lo,x:`Completaste todo: sube a ${f(up,2)} kg y vuelve a ${i.lo} repeticiones.`}:k?{w,r:mn+1,x:`Es tu peso máximo: baja en 3 segundos y busca ${mn+1} repeticiones.`}:{w,r:i.lo,x:'Completaste todo: toca subir un poco el peso.'};
     if(Math.max(...rs)<i.lo&&dn)return{w:dn,r:i.lo,x:`Baja a ${f(dn,2)} kg para llegar a ${i.lo} repeticiones.`};
     const r=Math.max(i.lo,Math.min(i.hi,mn+1));return{w,r,x:`Repite ${f(w,2)} kg y busca ${r} repeticiones por serie.`}}
@@ -129,7 +133,7 @@ V.hoy=()=>{
   const ask=!S().db&&(loaded.m||cloud==='off'||cloud==='err'),inst=LOCAL&&navigator.standalone===false;
   return`${hero}<div class="stack">
 ${inst?`<div class="pad"><div class="note">${ic('share')}<span class="mid"><b>Instálala antes de empezar</b><br><span class="mut sm">En Safari, toca Compartir y «Añadir a pantalla de inicio». Úsala siempre desde el icono: guarda sus propios datos.</span></span></div></div>`:''}
-${ask?`<div class="pad"><button class="note" data-a="settings">${ic('bell')}<span class="mid"><b>Configura tus mancuernas</b><br><span class="mut sm">Así te digo el peso exacto de cada serie</span></span>${ic('right')}</button></div>`:''}
+${ask?`<div class="pad"><button class="note" data-a="settings">${ic('bell')}<span class="mid"><b>¿Cuántas dominadas haces?</b><br><span class="mut sm">Dímelo y ajusto la rutina. Tus mancuernas de 2,5 a 24 kg ya están puestas.</span></span>${ic('right')}</button></div>`:''}
 <section class="sec pad"><div class="row sp"><h2>Esta semana</h2><span class="mut">${wn.length} de ${planDays()}</span></div><div class="week">${wk.map(x=>{const k=iso(x),h=wn.some(s=>s.date===k);return`<span class="${h?'d ':''}${k===today?'t':''}">${'DLMXJVS'[x.getDay()]}<i aria-label="${fd(k)}${h?', entrenado':''}">${x.getDate()}</i></span>`}).join('')}</div></section>
 ${r&&!d?`<section class="sec pad"><h2>${done?'Próxima sesión':'Lo que toca hoy'}</h2><ul class="cells">${r.items.map(i=>{const L=lastOf(i.ex);return cell(i.ex,goalTxt(i),L?'Última vez: '+rowTxt(i.ex,L.rows):EX[i.ex]?.m)}).join('')}</ul><p class="mut sm">Calienta 5 minutos en la bici y haz una serie ligera del primer ejercicio.</p></section>`:''}
 ${d?'':`<section class="sec"><h2 class="pad">Otras opciones</h2><div class="hs">${rs.map((x,i)=>i===n?'':`<button class="poster" data-a="start" data-i="${i}"><img src="${cover(x.items)}" alt="" loading="lazy"><span>${esc(x.name)}<small>${estMin(x.items)} min</small></span></button>`).join('')}<button class="poster flat" data-a="free">${ic('plus')}<span>Entreno libre<small>Eliges sobre la marcha</small></span></button><button class="poster flat" data-a="bike">${ic('bike')}<span>Solo bici<small>Cardio suave</small></span></button></div></section>`}</div>`;
@@ -287,7 +291,7 @@ const picker=(cb,only)=>{onPick=cb;pickOnly=only||null;const p=$('#pick');p.inne
 /* Ajustes */
 const setupForm=s=>{const d=s.db||{};return`<form id="setup">
 <fieldset><legend>Tus dos mancuernas</legend><div class="seg"><label><input type="radio" name="dt" id="dt1" value="ajustable" ${d.type!=='fija'?'checked':''}><span>Ajustables</span></label><label><input type="radio" name="dt" id="dt2" value="fija" ${d.type==='fija'?'checked':''}><span>Peso fijo</span></label></div>
-<div class="three" id="adj" ${d.type==='fija'?'hidden':''}><label class="f">Mínimo, kg<input id="dmin" inputmode="decimal" autocomplete="off" value="${d.min??''}" placeholder="2"></label><label class="f">Máximo, kg<input id="dmax" inputmode="decimal" autocomplete="off" value="${d.max??''}" placeholder="20"></label><label class="f">Salto, kg<input id="dstep" inputmode="decimal" autocomplete="off" value="${d.step??''}" placeholder="2"></label></div>
+<label class="f" id="adj" ${d.type==='fija'?'hidden':''}>Pesos que puedes poner, en kg<textarea id="dws" rows="3" autocomplete="off">${(d.type==='fija'?MANC:kgs()).map(w=>f(w,2)).join(' · ')}</textarea><span style="color:var(--mut)">Son los de tus mancuernas. Cámbialos solo si usas otras.</span></label>
 <label class="f" id="fix" ${d.type==='fija'?'':'hidden'}>Kilos de cada una<input id="dw" inputmode="decimal" autocomplete="off" value="${d.w??''}" placeholder="10"></label></fieldset>
 <fieldset><legend>¿Cuántas dominadas seguidas haces?</legend><div class="seg">${[['0','Ninguna'],['1','De 1 a 5'],['2','6 o más']].map(([v,n])=>`<label><input type="radio" name="pull" id="pull${v}" value="${v}" ${(s.pull??'1')===v?'checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>
 <p id="serr" class="err" role="alert" hidden></p><button class="go big">Guardar</button></form>`};
@@ -380,7 +384,7 @@ document.addEventListener('change',async e=>{const t=e.target;
 document.addEventListener('submit',e=>{e.preventDefault();const F=e.target;
   if(F.id==='setup'){const D=new FormData(F),er=m=>{const x=$('#serr');x.textContent=m;x.hidden=false};let d;
     if(D.get('dt')==='fija'){const w=num($('#dw').value);if(!w)return er('Escribe los kilos de cada mancuerna.');d={type:'fija',w}}
-    else{const min=num($('#dmin').value),max=num($('#dmax').value),step=num($('#dstep').value);if(!min||!max||!step||max<min)return er('Rellena mínimo, máximo y salto. El máximo no puede ser menor que el mínimo.');d={type:'ajustable',min,max,step}}
+    else{const ws=[...new Set(($('#dws').value.match(/\d+(?:[.,]\d+)?/g)||[]).map(num))].filter(w=>w>0&&w<=100).sort((a,b)=>a-b);if(!ws.length)return er('Escribe los pesos separados por espacios, por ejemplo: 2,5 3,5 4,5.');d={type:'lista',ws}}
     const o=S(),pull=D.get('pull');put('m','settings',{...o,db:d,pull,days:planDays(),plan:2,custom:!!o.custom,routines:o.custom?o.routines:buildPlan(planDays(),pull),upd:Date.now()});document.activeElement?.blur();close();render();toast(o.custom?'Ajustes guardados. Tus rutinas editadas no cambian.':'Listo: rutina ajustada a ti')}
   if(F.id==='bform'){const kg=num($('#bkg').value);if(!kg||kg<20||kg>400)return toast('Escribe tu peso en kilos');const id=iso(),old=C.b[id];put('b',id,{id,date:id,kg});document.activeElement?.blur();render();toast('Peso apuntado: '+f(kg)+' kg',()=>{put('b',id,old||null);render()})}
   if(F.id==='fin'){const d=draft();if(!d)return;const items=d.items.map(i=>({ex:i.ex,sets:i.sets,lo:i.lo,hi:i.hi,rows:i.rows.filter(r=>r.d).map(parsed)})).filter(i=>i.rows.length);
