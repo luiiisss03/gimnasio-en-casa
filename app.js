@@ -62,7 +62,8 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(stale&&!typing()){st
 /* ---------- Datos derivados ---------- */
 const S=()=>C.m.settings||{days:4,pull:'1',db:null};
 /* Rutinas guardadas con la versión anterior (con pierna) solo se respetan si las editaste tú */
-const routines=()=>{const s=S();return s.routines&&(s.plan===2||s.custom)?s.routines:buildPlan(s.days,s.pull)};
+/* Rutinas guardadas antes de subir los descansos: los de menos de 90 s pasan a 90. r90 marca las ya guardadas con esto, para respetar los que cambies a mano */
+const routines=()=>{const s=S(),rs=s.routines&&(s.plan===2||s.custom)?s.routines:buildPlan(s.days,s.pull);return s.r90?rs:rs.map(r=>({...r,items:r.items.map(i=>i.rest>0&&i.rest<90?{...i,rest:90}:i)}))};
 const planDays=()=>PLANS[S().days]?+S().days:4;
 /* Un entreno abierto de la versión anterior sin nada apuntado se ignora */
 const draft=()=>{const d=C.m.draft;return d&&(d.v||d.edit||d.items.some(i=>i.rows.some(r=>r.d||r.r)))?d:null};
@@ -221,7 +222,7 @@ function drawBar(){
   b.innerHTML=`<div>${rEnd?`<div class="restrow"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" stroke="var(--line)"/><circle id="ring" cx="23" cy="23" r="19" stroke="var(--hot)" stroke-linecap="round" stroke-dasharray="119.4"/></svg><div class="mid"><b class="num" id="rnum" role="timer"></b><span>Descanso</span></div><button data-a="rest+">+15 s</button><button data-a="rest0">Saltar</button></div>`:''}<button class="${c[0]==='jump'?'dark':'go'} big" data-a="${c[0]}" ${c[2]!=null?`data-x="${c[2]}"`:''}>${esc(c[1])}</button></div>`;
   if(rEnd)paintRest();
 }
-const defItem=ex=>{const t=T(ex),iso=EX[ex]?.iso;return{ex,sets:t==='car'?1:3,lo:t==='car'?15:t==='sec'?30:t==='bw'?5:iso?10:8,hi:t==='car'?30:t==='sec'?60:t==='bw'?10:iso?15:12,rest:t==='car'?0:iso?60:t==='bw'?150:120}};
+const defItem=ex=>{const t=T(ex),iso=EX[ex]?.iso;return{ex,sets:t==='car'?1:3,lo:t==='car'?15:t==='sec'?30:t==='bw'?5:iso?10:8,hi:t==='car'?30:t==='sec'?60:t==='bw'?10:iso?15:12,rest:t==='car'?0:iso?90:t==='bw'?150:120}};
 const mkItem=i=>({...i,rows:[...Array(T(i.ex)==='car'?1:i.sets)].map(()=>({}))});
 const begin=(name,rid,items)=>{const now=Date.now();sel=null;C.m.draft={v:2,id:uid(),rid:rid||null,name,start:now,date:iso(),cur:0,items:items.map(mkItem),upd:now};saveDraft(true);live=true;render();scrollTo(0,0);showAct();if(!items.length)A.exadd()};
 function saveDraft(now){const d=C.m.draft;if(!d)return;d.upd=Date.now();dirty=true;persist();clearTimeout(dTimer);const w=()=>{if(dirty&&C.m.draft){dirty=false;put('m','draft',C.m.draft)}};if(now)w();else dTimer=setTimeout(w,1500)}
@@ -305,7 +306,7 @@ const settingsDlg=()=>{sheet(`${sheetTop('Ajustes')}${setupForm(S())}<section cl
 /* Editor de rutinas */
 let ed=null,edI=-1;
 const editor=()=>sheet(`${sheetTop(edI<0?'Nueva rutina':'Editar rutina','Cancelar')}<label class="f">Nombre<input id="edn" maxlength="60" autocomplete="off" value="${esc(ed.name)}"></label><div class="sec" style="gap:10px">${ed.items.map((i,x)=>{const t=T(i.ex),u=t==='car'?'min':t==='sec'?'s':'reps';return`<div class="edrow"><div class="row">${th(i.ex)}<b style="flex:1;line-height:1.2">${esc(exn(i.ex))}</b><button class="round" data-a="edup" data-x="${x}" aria-label="Subir" ${x?'':'disabled'}>${ic('up')}</button><button class="round" data-a="eddn" data-x="${x}" aria-label="Bajar" ${x<ed.items.length-1?'':'disabled'}>${ic('chev')}</button><button class="round" data-a="eddel" data-x="${x}" aria-label="Quitar">${ic('x')}</button></div><div class="four">${[['sets','Series'],['lo','Mín. '+u],['hi','Máx. '+u],['rest','Pausa, s']].map(([k,n])=>`<label class="f">${n}<input id="ed${x}${k}" data-ed="${x}" data-k="${k}" inputmode="numeric" autocomplete="off" value="${i[k]}"></label>`).join('')}</div></div>`}).join('')||'<p class="mut">Aún no tiene ejercicios.</p>'}</div><button data-a="edadd">Añadir ejercicio</button><p id="ederr" class="err" role="alert" hidden></p><button class="go big" data-a="edsave">Guardar rutina</button>${edI>=0?'<button class="txt" data-a="edrm">Eliminar rutina</button>':''}`,'ed');
-const saveRoutines=rs=>put('m','settings',{...S(),routines:rs,custom:true,plan:2,upd:Date.now()});
+const saveRoutines=rs=>put('m','settings',{...S(),routines:rs,custom:true,plan:2,r90:1,upd:Date.now()});
 const keepScroll=fn=>{const y=$('#sheet').scrollTop;fn();$('#sheet').scrollTop=y};
 
 const finishDlg=()=>{const d=draft(),n=rowsDone(d),miss=rowsAll(d)-n;
@@ -349,7 +350,7 @@ undo:()=>{$('#toast').hidden=true;undo?.();undo=null},close,pclose:()=>$('#pick'
 picked:b=>{$('#pick').close();onPick?.(b.dataset.ex)},settings:settingsDlg,
 seg:b=>{seg=b.dataset.s;render()},mus:b=>{mus=b.dataset.m;for(const x of $$('[data-a=mus]'))x.setAttribute('aria-pressed',x===b);$('#grid').innerHTML=gridHtml()},
 chartpick:()=>{picker(ex=>{chartEx=ex;render()},[...new Set(sessions().flatMap(s=>s.items.map(i=>i.ex)))].filter(x=>EX[x]&&series(x).length))},
-plan:b=>{const n=+b.dataset.n,old=C.m.settings?clone(C.m.settings):null;put('m','settings',{...S(),days:n,custom:false,plan:2,routines:buildPlan(n,S().pull),upd:Date.now()});render();toast(`Plan de ${n} días activado`,()=>{put('m','settings',old);render()})},
+plan:b=>{const n=+b.dataset.n,old=C.m.settings?clone(C.m.settings):null;put('m','settings',{...S(),days:n,custom:false,plan:2,r90:1,routines:buildPlan(n,S().pull),upd:Date.now()});render();toast(`Plan de ${n} días activado`,()=>{put('m','settings',old);render()})},
 newr:()=>{ed={id:uid(),name:'',items:[]};edI=-1;editor()},editr:b=>{edI=+b.dataset.i;ed=clone(routines()[edI]);editor()},
 edup:b=>{const x=+b.dataset.x;ed.items.splice(x-1,0,ed.items.splice(x,1)[0]);keepScroll(editor)},eddn:b=>{const x=+b.dataset.x;ed.items.splice(x+1,0,ed.items.splice(x,1)[0]);keepScroll(editor)},
 eddel:b=>{ed.items.splice(+b.dataset.x,1);keepScroll(editor)},edadd:()=>picker(ex=>{ed.items.push(defItem(ex));editor();$('#sheet').scrollTop=1e5}),
@@ -380,7 +381,7 @@ document.addEventListener('change',async e=>{const t=e.target;
 document.addEventListener('submit',e=>{e.preventDefault();const F=e.target;
   if(F.id==='setup'){const D=new FormData(F),er=m=>{const x=$('#serr');x.textContent=m;x.hidden=false};let d;
     {const ws=[...new Set(($('#dws').value.match(/\d+(?:[.,]\d+)?/g)||[]).map(num))].filter(w=>w>0&&w<=100).sort((a,b)=>a-b);if(!ws.length)return er('Escribe los pesos separados por espacios, por ejemplo: 2,5 3,5 4,5.');d={type:'lista',ws}}
-    const o=S(),pull=D.get('pull');put('m','settings',{...o,db:d,pull,days:planDays(),plan:2,custom:!!o.custom,routines:o.custom?o.routines:buildPlan(planDays(),pull),upd:Date.now()});document.activeElement?.blur();close();render();toast(o.custom?'Ajustes guardados. Tus rutinas editadas no cambian.':'Listo: rutina ajustada a ti')}
+    const o=S(),pull=D.get('pull');put('m','settings',{...o,db:d,pull,days:planDays(),plan:2,custom:!!o.custom,r90:1,routines:o.custom?routines():buildPlan(planDays(),pull),upd:Date.now()});document.activeElement?.blur();close();render();toast(o.custom?'Ajustes guardados. Tus rutinas editadas no cambian.':'Listo: rutina ajustada a ti')}
   if(F.id==='bform'){const kg=num($('#bkg').value);if(!kg||kg<20||kg>400)return toast('Escribe tu peso en kilos');const id=iso(),old=C.b[id];put('b',id,{id,date:id,kg});document.activeElement?.blur();render();toast('Peso apuntado: '+f(kg)+' kg',()=>{put('b',id,old||null);render()})}
   if(F.id==='fin'){const d=draft();if(!d)return;const items=d.items.map(i=>({ex:i.ex,sets:i.sets,lo:i.lo,hi:i.hi,rows:i.rows.filter(r=>r.d).map(parsed)})).filter(i=>i.rows.length);
     const prs=d.edit?[]:items.filter(i=>{const p=series(i.ex);return p.length&&best(i.ex,i.rows)>Math.max(...p.map(q=>q.v))+.01});

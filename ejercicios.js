@@ -55,18 +55,18 @@ const MUS=['Pecho','Espalda','Hombros','Bíceps','Tríceps','Core'];
 
 /* Planes de tren superior para ganar músculo: ejercicio, series, mín, máx, descanso en segundos */
 const PLANS={
-3:[['Pecho, hombro y tríceps','press_plano 4 6 10 150,press_incl 3 8 12 120,press_hombro 3 8 12 120,laterales 4 12 20 60,ext_sobre 4 10 15 75,elev_rodillas 3 10 20 60'],
-   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,pajaros 4 12 20 60,curl_incl 3 8 12 75,martillo 3 10 15 60'],
-   ['Torso completo','press_incl 4 6 10 150,dominadas_sup 4 5 10 150,fondos 3 6 12 120,remo_2 3 8 12 90,laterales_sent 3 12 20 60,frances 3 10 15 75,curl 3 8 12 60,abs_banco 3 10 20 60']],
-4:[['Pecho y hombro','press_plano 4 6 10 150,press_incl 3 8 12 120,press_hombro 3 8 12 120,laterales 4 12 20 60,ext_sobre 3 10 15 75,elev_rodillas 3 10 20 60'],
-   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,pajaros 3 12 20 60,curl_incl 3 8 12 75,martillo 3 10 15 60'],
-   ['Pecho y tríceps','press_incl 4 6 10 150,fondos 3 6 12 120,aperturas 3 10 15 75,laterales_sent 4 12 20 60,frances 3 10 15 75,patada 2 12 15 60,abs_banco 3 10 20 60'],
-   ['Espalda y brazos','dominadas_sup 4 5 10 150,remo_2 3 8 12 90,pullover 3 10 15 75,pajaros_sent 3 12 20 60,curl 3 8 12 60,curl_banco 2 10 15 60']],
-5:[['Pecho y tríceps','press_plano 4 6 10 150,press_incl 3 8 12 120,aperturas 3 10 15 75,press_cerrado 3 8 12 90,ext_sobre 3 10 15 75'],
-   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,curl_incl 3 8 12 75,martillo 3 10 15 60'],
-   ['Hombros y core','press_hombro 4 6 10 120,laterales 4 12 20 60,pajaros 3 12 20 60,encog 3 10 15 60,elev_rodillas 3 10 20 60,abs_banco 3 10 20 60'],
-   ['Pecho y espalda','press_incl 4 6 10 150,dominadas_sup 4 5 10 150,fondos 3 6 12 120,remo_2 3 8 12 90,pullover 3 10 15 75'],
-   ['Brazos y hombros','curl 3 8 12 60,frances 3 8 12 75,curl_banco 3 10 15 60,patada 3 12 15 60,laterales_sent 4 12 20 60,russo 3 16 24 60']]};
+3:[['Pecho, hombro y tríceps','press_plano 4 6 10 150,press_incl 3 8 12 120,press_hombro 3 8 12 120,laterales 4 12 20 90,ext_sobre 4 10 15 90,elev_rodillas 3 10 20 90'],
+   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,pajaros 4 12 20 90,curl_incl 3 8 12 90,martillo 3 10 15 90'],
+   ['Torso completo','press_incl 4 6 10 150,dominadas_sup 4 5 10 150,fondos 3 6 12 120,remo_2 3 8 12 90,laterales_sent 3 12 20 90,frances 3 10 15 90,curl 3 8 12 90,abs_banco 3 10 20 90']],
+4:[['Pecho y hombro','press_plano 4 6 10 150,press_incl 3 8 12 120,press_hombro 3 8 12 120,laterales 4 12 20 90,ext_sobre 3 10 15 90,elev_rodillas 3 10 20 90'],
+   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,pajaros 3 12 20 90,curl_incl 3 8 12 90,martillo 3 10 15 90'],
+   ['Pecho y tríceps','press_incl 4 6 10 150,fondos 3 6 12 120,aperturas 3 10 15 90,laterales_sent 4 12 20 90,frances 3 10 15 90,patada 2 12 15 90,abs_banco 3 10 20 90'],
+   ['Espalda y brazos','dominadas_sup 4 5 10 150,remo_2 3 8 12 90,pullover 3 10 15 90,pajaros_sent 3 12 20 90,curl 3 8 12 90,curl_banco 2 10 15 90']],
+5:[['Pecho y tríceps','press_plano 4 6 10 150,press_incl 3 8 12 120,aperturas 3 10 15 90,press_cerrado 3 8 12 90,ext_sobre 3 10 15 90'],
+   ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,curl_incl 3 8 12 90,martillo 3 10 15 90'],
+   ['Hombros y core','press_hombro 4 6 10 120,laterales 4 12 20 90,pajaros 3 12 20 90,encog 3 10 15 90,elev_rodillas 3 10 20 90,abs_banco 3 10 20 90'],
+   ['Pecho y espalda','press_incl 4 6 10 150,dominadas_sup 4 5 10 150,fondos 3 6 12 120,remo_2 3 8 12 90,pullover 3 10 15 90'],
+   ['Brazos y hombros','curl 3 8 12 90,frances 3 8 12 90,curl_banco 3 10 15 90,patada 3 12 15 90,laterales_sent 4 12 20 90,russo 3 16 24 90']]};
 /* pull: '0' ninguna dominada, '1' de 1 a 5, '2' seis o más */
 const buildPlan=(days,pull)=>(PLANS[days]||PLANS[4]).map(([name,s],i)=>({id:'u'+(PLANS[days]?days:4)+i,name,items:s.split(',').map(l=>{
   let[ex,sets,lo,hi,rest]=l.split(' ');[sets,lo,hi,rest]=[sets,lo,hi,rest].map(Number);
