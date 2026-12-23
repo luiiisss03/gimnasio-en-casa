@@ -27,7 +27,6 @@ laterales_sent:{n:'Laterales sentado',m:'Hombros',q:['banco','mancuernas'],t:'w'
 frontales:{n:'Elevaciones frontales',m:'Hombros',q:['mancuernas'],t:'w',s:1,iso:1,g:['De pie, con las mancuernas delante de los muslos.','Sube un brazo casi recto hasta la altura de los ojos.','Baja despacio y cambia de brazo.'],e:'Tomar impulso con la cadera.'},
 pajaros:{n:'Pájaros con pecho apoyado',m:'Hombros',x:['Espalda'],q:['banco','mancuernas'],t:'w',iso:1,g:['Siéntate mirando al respaldo inclinado y apoya el pecho.','Abre los brazos hacia los lados con los codos algo doblados.','Aguanta un instante arriba y baja lento.'],e:'Convertirlo en un remo doblando los codos.'},
 pajaros_sent:{n:'Pájaros sentado',m:'Hombros',x:['Espalda'],q:['banco','mancuernas'],t:'w',iso:1,g:['Siéntate en el borde e inclina el tronco sobre los muslos.','Abre los brazos hasta la altura de los hombros.','Vuelve sin dejar caer las mancuernas.'],e:'Levantar el tronco en cada repetición.'},
-separaciones:{n:'Separaciones con goma',m:'Hombros',x:['Espalda'],q:['gomas'],t:'rep',iso:1,g:['Sujeta la goma con los brazos estirados al frente.','Ábrela hasta tocar el pecho, juntando los omóplatos.','Vuelve despacio, sin perder tensión.'],e:'Arquear la espalda. Revisa que la goma no tenga cortes.'},
 curl:{n:'Curl de bíceps',m:'Bíceps',q:['mancuernas'],t:'w',iso:1,g:['De pie, con las palmas al frente y los codos pegados.','Sube sin mover los codos y aprieta arriba.','Baja en 3 segundos hasta estirar.'],e:'Echar el cuerpo atrás.'},
 curl_incl:{n:'Curl inclinado',m:'Bíceps',q:['banco','mancuernas'],t:'w',iso:1,g:['Respaldo a unos 50–60° y brazos colgando detrás del cuerpo.','Sube manteniendo los codos atrás.','Baja hasta el estiramiento completo.'],e:'Adelantar los codos al subir.'},
 martillo:{n:'Curl martillo',m:'Bíceps',x:['Antebrazo'],q:['mancuernas'],t:'w',iso:1,g:['Sujeta las mancuernas con las palmas enfrentadas.','Sube sin girar las muñecas.','Baja lento hasta estirar el brazo.'],e:'Usar los hombros para ayudar.'},
@@ -39,18 +38,18 @@ ext_sobre:{n:'Extensión sobre la cabeza',m:'Tríceps',q:['banco','mancuernas'],
 patada:{n:'Patada de tríceps',m:'Tríceps',q:['banco','mancuernas'],t:'w',s:1,one:1,iso:1,g:['Apoya una mano y una rodilla en el banco, con el codo alto y pegado.','Estira el brazo hacia atrás sin mover el codo.','Aguanta un segundo y vuelve.'],e:'Balancear el brazo entero.'},
 press_cerrado:{n:'Press cerrado',m:'Tríceps',x:['Pecho'],q:['banco','mancuernas'],t:'w',one:1,g:['Tumbado, sujeta una mancuerna con ambas manos sobre el pecho.','Baja con los codos pegados al cuerpo.','Empuja hasta estirar los codos.'],e:'Separar los codos. Asegura bien el agarre antes de subirla.'},
 fondos_tri:{n:'Fondos para tríceps',m:'Tríceps',x:['Pecho','Hombros'],q:['torre'],t:'bw',g:['Mantén el tronco vertical y los codos hacia atrás.','Baja hasta que el codo llegue a unos 90°.','Sube hasta estirar los brazos.'],e:'Inclinarte hacia delante: eso lo pasa al pecho.'},
-fondos_banco:{n:'Fondos en banco',m:'Tríceps',x:['Pecho'],q:['banco'],t:'rep',iso:1,g:['Manos en el borde del banco y piernas estiradas al frente.','Baja con la espalda cerca del banco.','Empuja hasta estirar los codos.'],e:'Bajar tanto que el hombro moleste. Apoya el banco contra la pared.'},
+fondos_banco:{n:'Fondos en banco',m:'Tríceps',x:['Pecho'],q:['banco'],t:'rep',iso:1,g:['Manos en el borde del banco, piernas estiradas y talones en el suelo. El cajón de la foto no hace falta.','Baja con la espalda cerca del banco.','Empuja hasta estirar los codos.'],e:'Bajar tanto que el hombro moleste. Apoya el banco contra la pared.'},
 muneca:{n:'Curl de muñeca',m:'Antebrazo',q:['banco','mancuernas'],t:'w',iso:1,g:['De rodillas, apoya los antebrazos en el banco con las palmas arriba.','Deja bajar las mancuernas hacia los dedos.','Cierra la mano y sube las muñecas.'],e:'Levantar los antebrazos del banco.'},
 elev_rodillas:{n:'Elevación de rodillas',m:'Core',q:['torre'],t:'rep',iso:1,g:['Apoya los antebrazos y pega la espalda al respaldo.','Sube las rodillas enrollando la cadera.','Baja despacio sin balancearte.'],e:'Usar el impulso de las piernas.'},
 elev_piernas:{n:'Elevación colgado',m:'Core',q:['torre'],t:'rep',iso:1,g:['Cuélgate de la barra con los hombros activos.','Sube las rodillas hacia el pecho. Con piernas rectas es más difícil.','Baja en 2 o 3 segundos.'],e:'Balancearte entre repeticiones.'},
 abs_banco:{n:'Abdominales en banco',m:'Core',q:['banco'],t:'rep',iso:1,g:['Sujeta los pies en los rodillos del banco.','Sube enrollando la espalda, sin llegar a sentarte.','Baja con control.'],e:'Tirar del cuello con las manos.'},
 plancha:{n:'Plancha',m:'Core',q:[],t:'sec',iso:1,foto:1,g:['Apoya los codos bajo los hombros.','Aprieta glúteos y abdomen para formar una línea recta.','Respira con normalidad mientras aguantas.'],e:'Seguir cuando la cadera ya se hunde.'},
-russo:{n:'Giros rusos',m:'Core',q:['mancuernas'],t:'w',one:1,iso:1,g:['Sentado, inclina el tronco atrás con la espalda recta.','Gira el tronco a un lado con el peso cerca del cuerpo.','Pasa al otro lado sin prisa. Cada lado cuenta una repetición.'],e:'Mover solo los brazos.'},
 bici:{n:'Bicicleta estática',m:'Cardio',q:['bici'],t:'car',g:['Ajusta el sillín para que la rodilla quede casi estirada abajo.','Mantén un ritmo que te permita hablar con frases cortas.','Termina con 2 minutos suaves.'],e:'Subir tanto la intensidad que te reste fuerza para las pesas.'},
+russo:{n:'Giros rusos',m:'Core',t:'w',one:1,old:1},separaciones:{n:'Separaciones con goma',m:'Hombros',x:['Espalda'],t:'rep',old:1},
 colgado:{n:'Colgado en barra',m:'Espalda',t:'sec',old:1},jalon_goma:{n:'Jalón con gomas',m:'Espalda',t:'rep',old:1},ext_goma:{n:'Extensión de tríceps con goma',m:'Tríceps',t:'rep',old:1},
 goblet:{n:'Sentadilla goblet',m:'Piernas',t:'w',one:1,old:1},bulgara:{n:'Sentadilla búlgara',m:'Piernas',t:'w',s:1,old:1},zancadas:{n:'Zancadas hacia atrás',m:'Piernas',t:'w',s:1,old:1},rumano:{n:'Peso muerto rumano',m:'Piernas',t:'w',old:1},hip_thrust:{n:'Hip thrust',m:'Piernas',t:'w',one:1,old:1},gemelo:{n:'Elevación de gemelos',m:'Piernas',t:'w',old:1}};
 
-const GEAR={torre:'torre',banco:'banco',mancuernas:'mancuernas',gomas:'gomas',bici:'bici'};
+const GEAR={torre:'torre',banco:'banco',mancuernas:'mancuernas',bici:'bici'};
 const MUS=['Pecho','Espalda','Hombros','Bíceps','Tríceps','Core'];
 
 /* Planes de tren superior para ganar músculo: ejercicio, series, mín, máx, descanso en segundos */
@@ -66,7 +65,7 @@ const PLANS={
    ['Espalda y bíceps','dominadas 4 5 10 150,remo_1mano 4 8 12 90,remo_incl 3 10 15 90,curl_incl 3 8 12 90,martillo 3 10 15 90'],
    ['Hombros y core','press_hombro 4 6 10 120,laterales 4 12 20 90,pajaros 3 12 20 90,encog 3 10 15 90,elev_rodillas 3 10 20 90,abs_banco 3 10 20 90'],
    ['Pecho y espalda','press_incl 4 6 10 150,dominadas_sup 4 5 10 150,fondos 3 6 12 120,remo_2 3 8 12 90,pullover 3 10 15 90'],
-   ['Brazos y hombros','curl 3 8 12 90,frances 3 8 12 90,curl_banco 3 10 15 90,patada 3 12 15 90,laterales_sent 4 12 20 90,russo 3 16 24 90']]};
+   ['Brazos y hombros','curl 3 8 12 90,frances 3 8 12 90,curl_banco 3 10 15 90,patada 3 12 15 90,laterales_sent 4 12 20 90,elev_piernas 3 8 15 90']]};
 /* pull: '0' ninguna dominada, '1' de 1 a 5, '2' seis o más */
 const buildPlan=(days,pull)=>(PLANS[days]||PLANS[4]).map(([name,s],i)=>({id:'u'+(PLANS[days]?days:4)+i,name,items:s.split(',').map(l=>{
   let[ex,sets,lo,hi,rest]=l.split(' ');[sets,lo,hi,rest]=[sets,lo,hi,rest].map(Number);

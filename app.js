@@ -62,8 +62,10 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(stale&&!typing()){st
 /* ---------- Datos derivados ---------- */
 const S=()=>C.m.settings||{days:4,pull:'1',db:null};
 /* Rutinas guardadas con la versión anterior (con pierna) solo se respetan si las editaste tú */
+/* Ejercicios retirados por pedir material que no hay (disco, goma suelta) y su sustituto en las rutinas guardadas: clave, mín, máx */
+const CAMBIO={russo:['elev_piernas',8,15],separaciones:['pajaros_sent',12,20]};
 /* Rutinas guardadas antes de subir los descansos: los de menos de 90 s pasan a 90. r90 marca las ya guardadas con esto, para respetar los que cambies a mano */
-const routines=()=>{const s=S(),rs=s.routines&&(s.plan===2||s.custom)?s.routines:buildPlan(s.days,s.pull);return s.r90?rs:rs.map(r=>({...r,items:r.items.map(i=>i.rest>0&&i.rest<90?{...i,rest:90}:i)}))};
+const routines=()=>{const s=S(),rs=s.routines&&(s.plan===2||s.custom)?s.routines:buildPlan(s.days,s.pull);return rs.map(r=>({...r,items:r.items.flatMap(i=>{const c=CAMBIO[i.ex];if(c){if(r.items.some(q=>q.ex===c[0]))return[];i={...i,ex:c[0],lo:c[1],hi:c[2]}}return[!s.r90&&i.rest>0&&i.rest<90?{...i,rest:90}:i]})}))};
 const planDays=()=>PLANS[S().days]?+S().days:4;
 /* Un entreno abierto de la versión anterior sin nada apuntado se ignora */
 const draft=()=>{const d=C.m.draft;return d&&(d.v||d.edit||d.items.some(i=>i.rows.some(r=>r.d||r.r)))?d:null};
